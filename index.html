@@ -210,6 +210,160 @@
             font-weight: 600;
             text-align: center;
         }
+        
+        /* Mobile Menu Styles */
+        .mobile-menu-btn {
+            display: none;
+        }
+        
+        .mobile-menu {
+            display: none;
+        }
+        
+        /* Responsive Styles */
+        @media (max-width: 1024px) {
+            .floating-animation {
+                animation-duration: 6s;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .desktop-menu {
+                display: none;
+            }
+            
+            .mobile-menu {
+                display: block;
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 280px;
+                height: 100vh;
+                background: white;
+                box-shadow: -2px 0 10px rgba(0,0,0,0.1);
+                transition: right 0.3s ease;
+                z-index: 1000;
+                padding: 20px;
+            }
+            
+            .mobile-menu.active {
+                right: 0;
+            }
+            
+            .mobile-overlay {
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100vw;
+                height: 100vh;
+                background: rgba(0,0,0,0.5);
+                z-index: 999;
+                display: none;
+            }
+            
+            .mobile-overlay.active {
+                display: block;
+            }
+            
+            .trust-indicator {
+                padding: 6px 12px;
+                margin: 2px;
+                font-size: 13px;
+            }
+            
+            .amazon-choice-badge {
+                font-size: 11px;
+                padding: 4px 10px;
+            }
+            
+            .price-tag {
+                font-size: 18px;
+                padding: 6px 14px;
+            }
+            
+            .notification-bar {
+                font-size: 12px;
+                padding: 6px 0;
+            }
+            
+            .urgency-banner {
+                font-size: 13px;
+                padding: 10px;
+            }
+            
+            .countdown {
+                padding: 12px;
+            }
+            
+            .stock-alert {
+                padding: 10px 14px;
+                font-size: 14px;
+            }
+            
+            .floating-animation {
+                animation: none;
+            }
+        }
+        
+        @media (max-width: 640px) {
+            .trust-indicator {
+                padding: 4px 8px;
+                margin: 1px;
+                font-size: 12px;
+            }
+            
+            .amazon-choice-badge {
+                font-size: 10px;
+                padding: 3px 8px;
+            }
+            
+            .price-tag {
+                font-size: 16px;
+                padding: 5px 12px;
+            }
+            
+            .notification-bar {
+                font-size: 11px;
+                padding: 5px 0;
+            }
+            
+            .urgency-banner {
+                font-size: 12px;
+                padding: 8px;
+            }
+            
+            .countdown {
+                padding: 10px 8px;
+            }
+            
+            .stock-alert {
+                padding: 8px 12px;
+                font-size: 13px;
+            }
+        }
+        
+        /* Hover effects only on devices that support hover */
+        @media (hover: hover) {
+            .card-hover:hover {
+                transform: translateY(-8px);
+                box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+            }
+        }
+        
+        /* Touch device optimizations */
+        @media (hover: none) {
+            .pulse-buy {
+                animation: none;
+            }
+            
+            .card-hover:hover {
+                transform: none;
+            }
+        }
     </style>
 </head>
 <body class="bg-white overflow-x-hidden">
@@ -217,15 +371,20 @@
     <!-- Top Notification Bar -->
     <div class="notification-bar">
         <div class="max-w-7xl mx-auto px-4">
-            <i class="fas fa-shipping-fast mr-2"></i>
-            FREE Prime Shipping • 30-Day Returns • Amazon's Choice Product
+            <div class="text-center">
+                <i class="fas fa-shipping-fast mr-2"></i>
+                <span class="hidden sm:inline">FREE Prime Shipping • 30-Day Returns • Amazon's Choice Product</span>
+                <span class="sm:hidden">FREE Shipping • Returns • Amazon's Choice</span>
+            </div>
         </div>
     </div>
     
     <!-- Urgency Banner -->
     <div class="urgency-banner">
         <div class="max-w-7xl mx-auto px-4">
-            🔥 LIMITED TIME: Special Amazon Deal - Order within 24 hours for extra savings!
+            <div class="text-center">
+                🔥 <span class="hidden md:inline">LIMITED TIME: Special Amazon Deal - </span>Order within 24<span class="hidden sm:inline"> hours for extra savings</span>!
+            </div>
         </div>
     </div>
 
@@ -233,42 +392,74 @@
     <nav class="sticky top-0 z-50 bg-white border-b border-gray-200 shadow-sm">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between items-center py-4">
-                <div class="flex items-center space-x-4">
-                    <div class="w-12 h-12 rounded-lg overflow-hidden">
-                        <img src="./logo.png" alt="Logo" class="w-full h-full object-cover">
+                <div class="flex items-center space-x-2 sm:space-x-4">
+                    <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-lg overflow-hidden">
+                        <div class="w-full h-full bg-gradient-to-r from-orange-400 to-red-500 flex items-center justify-center">
+                            <i class="fas fa-apple-alt text-white text-lg sm:text-xl"></i>
+                        </div>
                     </div>
-                    <span class="text-2xl font-bold text-gray-900">Nut Cravings</span>
-                    <div class="amazon-choice-badge">
-                        <i class="fas fa-award mr-2"></i>Amazon's Choice
+                    <div class="flex flex-col sm:flex-row sm:items-center sm:space-x-4">
+                        <span class="text-lg sm:text-2xl font-bold text-gray-900">Nut Cravings</span>
+                        <div class="amazon-choice-badge">
+                            <i class="fas fa-award mr-1 sm:mr-2"></i>Amazon's Choice
+                        </div>
                     </div>
                 </div>
-                <div class="hidden md:flex items-center space-x-6">
+                
+                <div class="desktop-menu hidden lg:flex items-center space-x-6">
                     <a href="#gallery" class="text-gray-600 hover:text-gray-900 transition-colors font-medium">Gallery</a>
                     <a href="#reviews" class="text-gray-600 hover:text-gray-900 transition-colors font-medium">Reviews</a>
                     <a href="#nutrition" class="text-gray-600 hover:text-gray-900 transition-colors font-medium">Nutrition</a>
                 </div>
-                <button onclick="buyNow('nav')" class="amazon-button px-8 py-3 text-lg pulse-buy">
-                    <i class="fab fa-amazon mr-2"></i>Buy on Amazon
+                
+                <button onclick="buyNow('nav')" class="hidden sm:inline-flex amazon-button px-4 lg:px-8 py-2 lg:py-3 text-sm lg:text-lg pulse-buy">
+                    <i class="fab fa-amazon mr-1 lg:mr-2"></i>Buy on Amazon
+                </button>
+
+                <!-- Mobile Menu Button -->
+                <button onclick="toggleMobileMenu()" class="mobile-menu-btn lg:hidden p-2 rounded-md text-gray-600 hover:text-gray-900">
+                    <i class="fas fa-bars text-xl"></i>
                 </button>
             </div>
         </div>
     </nav>
 
+    <!-- Mobile Menu Overlay -->
+    <div class="mobile-overlay" id="mobileOverlay" onclick="closeMobileMenu()"></div>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <div class="flex justify-between items-center mb-8">
+            <span class="text-lg font-bold">Menu</span>
+            <button onclick="closeMobileMenu()" class="p-2 text-gray-600">
+                <i class="fas fa-times text-xl"></i>
+            </button>
+        </div>
+        <nav class="space-y-6">
+            <a href="#gallery" onclick="closeMobileMenu()" class="block text-gray-600 hover:text-gray-900 font-medium text-lg">Gallery</a>
+            <a href="#reviews" onclick="closeMobileMenu()" class="block text-gray-600 hover:text-gray-900 font-medium text-lg">Reviews</a>
+            <a href="#nutrition" onclick="closeMobileMenu()" class="block text-gray-600 hover:text-gray-900 font-medium text-lg">Nutrition</a>
+            <button onclick="buyNow('mobile-menu')" class="w-full amazon-button py-3 text-lg font-bold">
+                <i class="fab fa-amazon mr-2"></i>Buy on Amazon
+            </button>
+        </nav>
+    </div>
+
     <!-- Hero Section -->
-    <section class="py-16 bg-gradient-to-br from-gray-50 to-white">
+    <section class="py-8 sm:py-16 bg-gradient-to-br from-gray-50 to-white">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid lg:grid-cols-2 gap-12 items-center">
+            <div class="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
                 <!-- Left Content -->
-                <div class="space-y-8">
-                    <div class="space-y-6">
+                <div class="space-y-6 lg:space-y-8">
+                    <div class="space-y-4 lg:space-y-6">
                         <!-- Trust Indicators -->
-                        <div class="flex flex-wrap items-center gap-2 mb-4">
+                        <div class="flex flex-wrap items-center gap-1 sm:gap-2 mb-4">
                             <div class="trust-indicator">
-                                <i class="fas fa-star amazon-star mr-2"></i>
+                                <i class="fas fa-star amazon-star mr-1 sm:mr-2"></i>
                                 <span class="font-semibold">4.9/5 Stars</span>
                             </div>
                             <div class="trust-indicator">
-                                <i class="fas fa-users text-blue-600 mr-2"></i>
+                                <i class="fas fa-users text-blue-600 mr-1 sm:mr-2"></i>
                                 <span class="font-semibold">5,000+ Buyers</span>
                             </div>
                             <div class="prime-badge">
@@ -276,40 +467,40 @@
                             </div>
                         </div>
                         
-                        <h1 class="text-5xl lg:text-7xl font-black text-gray-900 leading-tight">
+                        <h1 class="text-3xl sm:text-5xl lg:text-7xl font-black text-gray-900 leading-tight">
                             Premium
                             <span class="block text-orange-500">Dried Apples</span>
                         </h1>
                         
-                        <div class="flex items-center space-x-4 mb-4">
-                            <div class="price-tag text-2xl">$12.99</div>
-                            <span class="text-lg text-gray-500 line-through">$16.99</span>
-                            <span class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm font-semibold">Save 24%</span>
+                        <div class="flex flex-wrap items-center gap-2 sm:gap-4 mb-4">
+                            <div class="price-tag text-xl sm:text-2xl">$12.99</div>
+                            <span class="text-base sm:text-lg text-gray-500 line-through">$16.99</span>
+                            <span class="bg-green-100 text-green-800 px-2 sm:px-3 py-1 rounded-full text-sm font-semibold">Save 24%</span>
                         </div>
                         
-                        <p class="text-xl text-gray-700 leading-relaxed">
+                        <p class="text-lg sm:text-xl text-gray-700 leading-relaxed">
                             <strong>Amazon's Choice</strong> for dried fruit snacks. 100% natural, 
                             no added sugar, premium quality dried apples perfect for healthy snacking.
                         </p>
                     </div>
                     
                     <!-- Key Features -->
-                    <div class="grid grid-cols-2 gap-4">
-                        <div class="flex items-center space-x-3 p-4 bg-green-50 rounded-lg border border-green-200">
-                            <i class="fas fa-leaf text-green-600 text-xl"></i>
-                            <span class="font-semibold text-green-800">100% Natural</span>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
+                        <div class="flex items-center space-x-2 sm:space-x-3 p-3 sm:p-4 bg-green-50 rounded-lg border border-green-200">
+                            <i class="fas fa-leaf text-green-600 text-lg sm:text-xl"></i>
+                            <span class="font-semibold text-green-800 text-sm sm:text-base">100% Natural</span>
                         </div>
-                        <div class="flex items-center space-x-3 p-4 bg-blue-50 rounded-lg border border-blue-200">
-                            <i class="fas fa-heart text-blue-600 text-xl"></i>
-                            <span class="font-semibold text-blue-800">Heart Healthy</span>
+                        <div class="flex items-center space-x-2 sm:space-x-3 p-3 sm:p-4 bg-blue-50 rounded-lg border border-blue-200">
+                            <i class="fas fa-heart text-blue-600 text-lg sm:text-xl"></i>
+                            <span class="font-semibold text-blue-800 text-sm sm:text-base">Heart Healthy</span>
                         </div>
-                        <div class="flex items-center space-x-3 p-4 bg-orange-50 rounded-lg border border-orange-200">
-                            <i class="fas fa-seedling text-orange-600 text-xl"></i>
-                            <span class="font-semibold text-orange-800">High Fiber</span>
+                        <div class="flex items-center space-x-2 sm:space-x-3 p-3 sm:p-4 bg-orange-50 rounded-lg border border-orange-200">
+                            <i class="fas fa-seedling text-orange-600 text-lg sm:text-xl"></i>
+                            <span class="font-semibold text-orange-800 text-sm sm:text-base">High Fiber</span>
                         </div>
-                        <div class="flex items-center space-x-3 p-4 bg-purple-50 rounded-lg border border-purple-200">
-                            <i class="fas fa-award text-purple-600 text-xl"></i>
-                            <span class="font-semibold text-purple-800">Premium Quality</span>
+                        <div class="flex items-center space-x-2 sm:space-x-3 p-3 sm:p-4 bg-purple-50 rounded-lg border border-purple-200">
+                            <i class="fas fa-award text-purple-600 text-lg sm:text-xl"></i>
+                            <span class="font-semibold text-purple-800 text-sm sm:text-base">Premium Quality</span>
                         </div>
                     </div>
                     
@@ -321,43 +512,43 @@
                     
                     <!-- CTA Buttons -->
                     <div class="space-y-4">
-                        <button onclick="buyNow('hero-primary')" class="w-full amazon-button py-6 text-2xl font-black pulse-buy">
-                            <i class="fab fa-amazon mr-3 text-3xl"></i>
-                            Add to Cart - Buy Now on Amazon
+                        <button onclick="buyNow('hero-primary')" class="w-full amazon-button py-4 sm:py-6 text-lg sm:text-2xl font-black pulse-buy">
+                            <i class="fab fa-amazon mr-2 sm:mr-3 text-xl sm:text-3xl"></i>
+                            <span class="hidden sm:inline">Add to Cart - </span>Buy Now on Amazon
                         </button>
                         
-                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-center">
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 text-center">
                             <div class="flex items-center justify-center space-x-2 text-green-700 font-semibold">
-                                <i class="fas fa-shipping-fast text-xl"></i>
-                                <span>FREE Shipping</span>
+                                <i class="fas fa-shipping-fast text-lg sm:text-xl"></i>
+                                <span class="text-sm sm:text-base">FREE Shipping</span>
                             </div>
                             <div class="flex items-center justify-center space-x-2 text-blue-700 font-semibold">
-                                <i class="fas fa-undo text-xl"></i>
-                                <span>Easy Returns</span>
+                                <i class="fas fa-undo text-lg sm:text-xl"></i>
+                                <span class="text-sm sm:text-base">Easy Returns</span>
                             </div>
                             <div class="flex items-center justify-center space-x-2 text-orange-700 font-semibold">
-                                <i class="fas fa-shield-alt text-xl"></i>
-                                <span>Guaranteed</span>
+                                <i class="fas fa-shield-alt text-lg sm:text-xl"></i>
+                                <span class="text-sm sm:text-base">Guaranteed</span>
                             </div>
                         </div>
                     </div>
                     
                     <!-- Social Proof -->
-                    <div class="flex items-center space-x-6 pt-4">
+                    <div class="flex flex-col sm:flex-row items-start sm:items-center space-y-4 sm:space-y-0 sm:space-x-6 pt-4">
                         <div class="flex items-center">
                             <div class="flex -space-x-2">
-                                <div class="w-10 h-10 bg-gradient-to-r from-pink-400 to-red-400 rounded-full border-2 border-white"></div>
-                                <div class="w-10 h-10 bg-gradient-to-r from-blue-400 to-purple-400 rounded-full border-2 border-white"></div>
-                                <div class="w-10 h-10 bg-gradient-to-r from-green-400 to-blue-400 rounded-full border-2 border-white"></div>
-                                <div class="w-10 h-10 bg-gradient-to-r from-yellow-400 to-orange-400 rounded-full border-2 border-white flex items-center justify-center text-white font-bold text-sm">+5K</div>
+                                <div class="w-8 h-8 sm:w-10 sm:h-10 bg-gradient-to-r from-pink-400 to-red-400 rounded-full border-2 border-white"></div>
+                                <div class="w-8 h-8 sm:w-10 sm:h-10 bg-gradient-to-r from-blue-400 to-purple-400 rounded-full border-2 border-white"></div>
+                                <div class="w-8 h-8 sm:w-10 sm:h-10 bg-gradient-to-r from-green-400 to-blue-400 rounded-full border-2 border-white"></div>
+                                <div class="w-8 h-8 sm:w-10 sm:h-10 bg-gradient-to-r from-yellow-400 to-orange-400 rounded-full border-2 border-white flex items-center justify-center text-white font-bold text-xs sm:text-sm">+5K</div>
                             </div>
-                            <div class="ml-4">
-                                <div class="font-bold text-gray-900">5,000+</div>
-                                <div class="text-sm text-gray-600">Happy Amazon Customers</div>
+                            <div class="ml-3 sm:ml-4">
+                                <div class="font-bold text-gray-900 text-sm sm:text-base">5,000+</div>
+                                <div class="text-xs sm:text-sm text-gray-600">Happy Amazon Customers</div>
                             </div>
                         </div>
                         <div class="flex items-center">
-                            <div class="flex amazon-star text-xl">
+                            <div class="flex amazon-star text-lg sm:text-xl">
                                 <i class="fas fa-star"></i>
                                 <i class="fas fa-star"></i>
                                 <i class="fas fa-star"></i>
@@ -365,18 +556,18 @@
                                 <i class="fas fa-star"></i>
                             </div>
                             <div class="ml-3">
-                                <div class="font-bold text-gray-900">4.9/5</div>
-                                <div class="text-sm text-gray-600">Amazon Rating</div>
+                                <div class="font-bold text-gray-900 text-sm sm:text-base">4.9/5</div>
+                                <div class="text-xs sm:text-sm text-gray-600">Amazon Rating</div>
                             </div>
                         </div>
                     </div>
                 </div>
                 
                 <!-- Right Content - Product Showcase -->
-                <div class="relative">
+                <div class="relative order-first lg:order-last">
                     <div class="relative group">
-                        <div class="amazon-card p-8 rounded-2xl">
-                            <div class="text-center mb-6">
+                        <div class="amazon-card p-6 sm:p-8 rounded-2xl">
+                            <div class="text-center mb-4 sm:mb-6">
                                 <div class="amazon-choice-badge mb-4">
                                     <i class="fas fa-award mr-2"></i>Amazon's Choice
                                 </div>
@@ -384,30 +575,30 @@
                             <img src="./img/81kUsv5GAsL._SX679_.jpg" alt="Premium Dried Apples" class="w-full max-w-md mx-auto h-auto object-cover rounded-lg floating-animation">
                             
                             <!-- Product Features Overlay -->
-                            <div class="mt-6 space-y-3">
+                            <div class="mt-4 sm:mt-6 space-y-3">
                                 <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
-                                    <span class="font-semibold text-gray-800">Package Size:</span>
-                                    <span class="text-orange-600 font-bold">1 LB (16 oz)</span>
+                                    <span class="font-semibold text-gray-800 text-sm sm:text-base">Package Size:</span>
+                                    <span class="text-orange-600 font-bold text-sm sm:text-base">1 LB (16 oz)</span>
                                 </div>
                                 <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
-                                    <span class="font-semibold text-gray-800">Ingredients:</span>
-                                    <span class="text-green-600 font-bold">100% Apples</span>
+                                    <span class="font-semibold text-gray-800 text-sm sm:text-base">Ingredients:</span>
+                                    <span class="text-green-600 font-bold text-sm sm:text-base">100% Apples</span>
                                 </div>
                                 <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
-                                    <span class="font-semibold text-gray-800">Shipping:</span>
+                                    <span class="font-semibold text-gray-800 text-sm sm:text-base">Shipping:</span>
                                     <div class="shipping-badge">FREE Prime</div>
                                 </div>
                             </div>
                         </div>
                         
                         <!-- Floating Trust Badges -->
-                        <div class="absolute -top-4 -right-4 trust-indicator floating-animation">
-                            <i class="fas fa-certificate text-blue-600 mr-2"></i>
+                        <div class="absolute -top-2 sm:-top-4 -right-2 sm:-right-4 trust-indicator floating-animation">
+                            <i class="fas fa-certificate text-blue-600 mr-1 sm:mr-2"></i>
                             <span class="font-semibold">Verified</span>
                         </div>
                         
-                        <div class="absolute -bottom-4 -left-4 trust-indicator floating-animation" style="animation-delay: -1s;">
-                            <i class="fas fa-thumbs-up text-green-600 mr-2"></i>
+                        <div class="absolute -bottom-2 sm:-bottom-4 -left-2 sm:-left-4 trust-indicator floating-animation" style="animation-delay: -1s;">
+                            <i class="fas fa-thumbs-up text-green-600 mr-1 sm:mr-2"></i>
                             <span class="font-semibold">Top Rated</span>
                         </div>
                     </div>
@@ -417,31 +608,31 @@
     </section>
 
     <!-- Countdown Timer -->
-    <section class="py-8 bg-red-50">
+    <section class="py-4 sm:py-8 bg-red-50">
         <div class="max-w-4xl mx-auto px-4 text-center">
             <div class="countdown">
-                <div class="text-lg mb-2">⏰ Limited Time Amazon Deal Ends In:</div>
-                <div id="countdown-timer" class="text-3xl font-black">23:45:12</div>
-                <div class="text-sm mt-2">Hours : Minutes : Seconds</div>
+                <div class="text-sm sm:text-lg mb-2">⏰ Limited Time Amazon Deal Ends In:</div>
+                <div id="countdown-timer" class="text-xl sm:text-3xl font-black">23:45:12</div>
+                <div class="text-xs sm:text-sm mt-2">Hours : Minutes : Seconds</div>
             </div>
         </div>
     </section>
 
     <!-- Product Gallery -->
-    <section id="gallery" class="py-20 bg-white">
+    <section id="gallery" class="py-12 sm:py-20 bg-white">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-16">
-                <h2 class="text-4xl lg:text-6xl font-black text-gray-900 mb-4">
+            <div class="text-center mb-10 sm:mb-16">
+                <h2 class="text-3xl sm:text-4xl lg:text-6xl font-black text-gray-900 mb-4">
                     Product <span class="text-orange-500">Gallery</span>
                 </h2>
-                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                <p class="text-lg sm:text-xl text-gray-600 max-w-3xl mx-auto">
                     See exactly what you'll receive with our premium dried apples on Amazon
                 </p>
             </div>
             
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 mb-8 sm:mb-12">
                 <div class="amazon-card p-4 card-hover">
-                    <img src="./img/81FT64vKXvL._SX679_.jpg" alt="Premium Quality" class="w-full h-64 object-cover rounded-lg mb-4">
+                    <img src="./img/81FT64vKXvL._SX679_.jpg" alt="Premium Quality" class="w-full h-48 sm:h-64 object-cover rounded-lg mb-4">
                     <h3 class="font-bold text-gray-800 text-center">Premium Quality</h3>
                     <div class="flex justify-center mt-2">
                         <div class="flex amazon-star text-sm">
@@ -451,7 +642,7 @@
                 </div>
                 
                 <div class="amazon-card p-4 card-hover">
-                    <img src="./img/81Co0+ATMKL._SX679_.jpg" alt="Natural Sweetness" class="w-full h-64 object-cover rounded-lg mb-4">
+                    <img src="./img/81Co0+ATMKL._SX679_.jpg" alt="Natural Sweetness" class="w-full h-48 sm:h-64 object-cover rounded-lg mb-4">
                     <h3 class="font-bold text-gray-800 text-center">Natural Sweetness</h3>
                     <div class="flex justify-center mt-2">
                         <div class="flex amazon-star text-sm">
@@ -461,7 +652,7 @@
                 </div>
                 
                 <div class="amazon-card p-4 card-hover">
-                    <img src="./img/81iv1tc4wsL._SX679_.jpg" alt="Perfect Texture" class="w-full h-64 object-cover rounded-lg mb-4">
+                    <img src="./img/81iv1tc4wsL._SX679_.jpg" alt="Perfect Texture" class="w-full h-48 sm:h-64 object-cover rounded-lg mb-4">
                     <h3 class="font-bold text-gray-800 text-center">Perfect Texture</h3>
                     <div class="flex justify-center mt-2">
                         <div class="flex amazon-star text-sm">
@@ -471,7 +662,7 @@
                 </div>
                 
                 <div class="amazon-card p-4 card-hover">
-                    <img src="./img/81RRgPE8vTL._SX679_.jpg" alt="Fresh Packaging" class="w-full h-64 object-cover rounded-lg mb-4">
+                    <img src="./img/81RRgPE8vTL._SX679_.jpg" alt="Fresh Packaging" class="w-full h-48 sm:h-64 object-cover rounded-lg mb-4">
                     <h3 class="font-bold text-gray-800 text-center">Fresh Packaging</h3>
                     <div class="flex justify-center mt-2">
                         <div class="flex amazon-star text-sm">
@@ -481,7 +672,7 @@
                 </div>
                 
                 <div class="amazon-card p-4 card-hover">
-                    <img src="./img/81jcUXuJbOL._SX679_.jpg" alt="Family Size" class="w-full h-64 object-cover rounded-lg mb-4">
+                    <img src="./img/81jcUXuJbOL._SX679_.jpg" alt="Family Size" class="w-full h-48 sm:h-64 object-cover rounded-lg mb-4">
                     <h3 class="font-bold text-gray-800 text-center">Family Size</h3>
                     <div class="flex justify-center mt-2">
                         <div class="flex amazon-star text-sm">
@@ -491,7 +682,7 @@
                 </div>
                 
                 <div class="amazon-card p-4 card-hover">
-                    <img src="./img/299334df-4b98-4305-a95f-5491e19b5b55.__CR0,0,3881,2401_PT0_SX970_V1___.jpg" alt="Amazon Packaging" class="w-full h-64 object-cover rounded-lg mb-4">
+                    <img src="./img/299334df-4b98-4305-a95f-5491e19b5b55.__CR0,0,3881,2401_PT0_SX970_V1___.jpg" alt="Amazon Packaging" class="w-full h-48 sm:h-64 object-cover rounded-lg mb-4">
                     <h3 class="font-bold text-gray-800 text-center">Amazon Packaging</h3>
                     <div class="flex justify-center mt-2">
                         <div class="flex amazon-star text-sm">
@@ -502,199 +693,201 @@
             </div>
             
             <div class="text-center">
-                <button onclick="buyNow('gallery')" class="amazon-button px-12 py-4 text-xl font-bold">
-                    <i class="fab fa-amazon mr-3"></i>Order Now on Amazon
+                <button onclick="buyNow('gallery')" class="amazon-button px-8 sm:px-12 py-3 sm:py-4 text-lg sm:text-xl font-bold">
+                    <i class="fab fa-amazon mr-2 sm:mr-3"></i>Order Now on Amazon
                 </button>
             </div>
         </div>
     </section>
 
     <!-- Amazon Reviews Section -->
-    <section id="reviews" class="py-20 bg-gray-50">
+    <section id="reviews" class="py-12 sm:py-20 bg-gray-50">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-16">
-                <h2 class="text-4xl lg:text-6xl font-black text-gray-900 mb-4">
+            <div class="text-center mb-10 sm:mb-16">
+                <h2 class="text-3xl sm:text-4xl lg:text-6xl font-black text-gray-900 mb-4">
                     Amazon <span class="text-orange-500">Reviews</span>
                 </h2>
-                <div class="flex items-center justify-center space-x-4 mb-8">
-                    <div class="flex amazon-star text-3xl">
+                <div class="flex flex-col sm:flex-row items-center justify-center space-y-2 sm:space-y-0 sm:space-x-4 mb-6 sm:mb-8">
+                    <div class="flex amazon-star text-2xl sm:text-3xl">
                         <i class="fas fa-star"></i>
                         <i class="fas fa-star"></i>
                         <i class="fas fa-star"></i>
                         <i class="fas fa-star"></i>
                         <i class="fas fa-star"></i>
                     </div>
-                    <span class="text-2xl font-bold text-gray-600">4.9/5 on Amazon</span>
+                    <span class="text-xl sm:text-2xl font-bold text-gray-600">4.9/5 on Amazon</span>
                 </div>
             </div>
             
-            <div class="grid md:grid-cols-3 gap-8 mb-12">
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 mb-8 sm:mb-12">
                 <!-- Review 1 -->
-                <div class="amazon-card p-6 card-hover">
+                <div class="amazon-card p-4 sm:p-6 card-hover">
                     <div class="flex items-center mb-4">
                         <div class="flex amazon-star mr-3">
                             <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
                         </div>
-                        <span class="text-sm text-gray-500">Verified Purchase</span>
+                        <span class="text-xs sm:text-sm text-gray-500">Verified Purchase</span>
                     </div>
-                    <p class="text-gray-700 mb-6 leading-relaxed">
+                    <p class="text-gray-700 mb-4 sm:mb-6 leading-relaxed text-sm sm:text-base">
                         "Amazing quality! These dried apples taste exactly like fresh apples. 
                         Perfect for my kids' lunch boxes. Amazon delivery was super fast!"
                     </p>
                     <div class="flex items-center">
-                        <div class="w-10 h-10 bg-gradient-to-r from-pink-400 to-red-400 rounded-full flex items-center justify-center text-white font-bold">
+                        <div class="w-8 h-8 sm:w-10 sm:h-10 bg-gradient-to-r from-pink-400 to-red-400 rounded-full flex items-center justify-center text-white font-bold text-sm">
                             S
                         </div>
                         <div class="ml-3">
-                            <div class="font-bold text-gray-900">Sarah M.</div>
-                            <div class="text-sm text-gray-600">Amazon Customer</div>
+                            <div class="font-bold text-gray-900 text-sm sm:text-base">Sarah M.</div>
+                            <div class="text-xs sm:text-sm text-gray-600">Amazon Customer</div>
                         </div>
                     </div>
                 </div>
                 
                 <!-- Review 2 -->
-                <div class="amazon-card p-6 card-hover">
+                <div class="amazon-card p-4 sm:p-6 card-hover">
                     <div class="flex items-center mb-4">
                         <div class="flex amazon-star mr-3">
                             <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
                         </div>
-                        <span class="text-sm text-gray-500">Verified Purchase</span>
+                        <span class="text-xs sm:text-sm text-gray-500">Verified Purchase</span>
                     </div>
-                    <p class="text-gray-700 mb-6 leading-relaxed">
+                    <p class="text-gray-700 mb-4 sm:mb-6 leading-relaxed text-sm sm:text-base">
                         "Best dried apples I've found on Amazon! Not too sweet, perfect texture. 
                         The resealable bag keeps them fresh. Will definitely reorder!"
                     </p>
                     <div class="flex items-center">
-                        <div class="w-10 h-10 bg-gradient-to-r from-blue-400 to-purple-400 rounded-full flex items-center justify-center text-white font-bold">
+                        <div class="w-8 h-8 sm:w-10 sm:h-10 bg-gradient-to-r from-blue-400 to-purple-400 rounded-full flex items-center justify-center text-white font-bold text-sm">
                             M
                         </div>
                         <div class="ml-3">
-                            <div class="font-bold text-gray-900">Mike R.</div>
-                            <div class="text-sm text-gray-600">Amazon Customer</div>
+                            <div class="font-bold text-gray-900 text-sm sm:text-base">Mike R.</div>
+                            <div class="text-xs sm:text-sm text-gray-600">Amazon Customer</div>
                         </div>
                     </div>
                 </div>
                 
                 <!-- Review 3 -->
-                <div class="amazon-card p-6 card-hover">
+                <div class="amazon-card p-4 sm:p-6 card-hover">
                     <div class="flex items-center mb-4">
                         <div class="flex amazon-star mr-3">
                             <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
                         </div>
-                        <span class="text-sm text-gray-500">Verified Purchase</span>
+                        <span class="text-xs sm:text-sm text-gray-500">Verified Purchase</span>
                     </div>
-                    <p class="text-gray-700 mb-6 leading-relaxed">
+                    <p class="text-gray-700 mb-4 sm:mb-6 leading-relaxed text-sm sm:text-base">
                         "Ordered through Amazon Prime and got it next day! Quality exceeded expectations. 
                         My whole family loves these. Great value for money!"
                     </p>
                     <div class="flex items-center">
-                        <div class="w-10 h-10 bg-gradient-to-r from-green-400 to-blue-400 rounded-full flex items-center justify-center text-white font-bold">
+                        <div class="w-8 h-8 sm:w-10 sm:h-10 bg-gradient-to-r from-green-400 to-blue-400 rounded-full flex items-center justify-center text-white font-bold text-sm">
                             J
                         </div>
                         <div class="ml-3">
-                            <div class="font-bold text-gray-900">Jessica L.</div>
-                            <div class="text-sm text-gray-600">Amazon Customer</div>
+                            <div class="font-bold text-gray-900 text-sm sm:text-base">Jessica L.</div>
+                            <div class="text-xs sm:text-sm text-gray-600">Amazon Customer</div>
                         </div>
                     </div>
                 </div>
             </div>
             
             <!-- Review Stats -->
-            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 mb-8">
-                <div class="text-center amazon-card p-6">
-                    <div class="text-4xl font-black text-orange-500 mb-2">5,000+</div>
-                    <div class="text-gray-600 font-medium">Amazon Reviews</div>
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-8 mb-6 sm:mb-8">
+                <div class="text-center amazon-card p-4 sm:p-6">
+                    <div class="text-2xl sm:text-4xl font-black text-orange-500 mb-2">5,000+</div>
+                    <div class="text-gray-600 font-medium text-sm sm:text-base">Amazon Reviews</div>
                 </div>
-                <div class="text-center amazon-card p-6">
-                    <div class="text-4xl font-black amazon-star mb-2">4.9★</div>
-                    <div class="text-gray-600 font-medium">Average Rating</div>
+                <div class="text-center amazon-card p-4 sm:p-6">
+                    <div class="text-2xl sm:text-4xl font-black amazon-star mb-2">4.9★</div>
+                    <div class="text-gray-600 font-medium text-sm sm:text-base">Average Rating</div>
                 </div>
-                <div class="text-center amazon-card p-6">
-                    <div class="text-4xl font-black text-green-600 mb-2">98%</div>
-                    <div class="text-gray-600 font-medium">Recommend</div>
+                <div class="text-center amazon-card p-4 sm:p-6">
+                    <div class="text-2xl sm:text-4xl font-black text-green-600 mb-2">98%</div>
+                    <div class="text-gray-600 font-medium text-sm sm:text-base">Recommend</div>
                 </div>
-                <div class="text-center amazon-card p-6">
-                    <div class="text-4xl font-black text-blue-600 mb-2">24h</div>
-                    <div class="text-gray-600 font-medium">Prime Delivery</div>
+                <div class="text-center amazon-card p-4 sm:p-6">
+                    <div class="text-2xl sm:text-4xl font-black text-blue-600 mb-2">24h</div>
+                    <div class="text-gray-600 font-medium text-sm sm:text-base">Prime Delivery</div>
                 </div>
             </div>
             
             <div class="text-center">
-                <button onclick="buyNow('reviews')" class="amazon-button px-12 py-4 text-xl font-bold pulse-buy">
-                    <i class="fab fa-amazon mr-3"></i>Join 5,000+ Happy Amazon Customers
+                <button onclick="buyNow('reviews')" class="amazon-button px-6 sm:px-12 py-3 sm:py-4 text-lg sm:text-xl font-bold pulse-buy">
+                    <i class="fab fa-amazon mr-2 sm:mr-3"></i>
+                    <span class="hidden sm:inline">Join 5,000+ Happy Amazon Customers</span>
+                    <span class="sm:hidden">Join 5,000+ Customers</span>
                 </button>
             </div>
         </div>
     </section>
 
     <!-- Nutrition & Benefits -->
-    <section id="nutrition" class="py-20 bg-white">
+    <section id="nutrition" class="py-12 sm:py-20 bg-white">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid lg:grid-cols-2 gap-16 items-center">
-                <div class="space-y-8">
+            <div class="grid lg:grid-cols-2 gap-8 lg:gap-16 items-center">
+                <div class="space-y-6 sm:space-y-8">
                     <div>
-                        <h2 class="text-4xl lg:text-6xl font-black text-gray-900 mb-6">
+                        <h2 class="text-3xl sm:text-4xl lg:text-6xl font-black text-gray-900 mb-4 sm:mb-6">
                             Nutrition <span class="text-orange-500">Facts</span>
                         </h2>
-                        <p class="text-xl text-gray-600 leading-relaxed">
+                        <p class="text-lg sm:text-xl text-gray-600 leading-relaxed">
                             Amazon customers love our dried apples for their incredible nutritional benefits 
                             and pure, natural taste.
                         </p>
                     </div>
                     
-                    <div class="grid grid-cols-2 gap-4">
-                        <div class="amazon-card p-6 text-center">
-                            <div class="text-3xl font-black text-orange-500 mb-2">25g</div>
-                            <div class="text-gray-700 font-semibold text-sm">Fiber per serving</div>
+                    <div class="grid grid-cols-2 gap-3 sm:gap-4">
+                        <div class="amazon-card p-4 sm:p-6 text-center">
+                            <div class="text-2xl sm:text-3xl font-black text-orange-500 mb-2">25g</div>
+                            <div class="text-gray-700 font-semibold text-xs sm:text-sm">Fiber per serving</div>
                         </div>
-                        <div class="amazon-card p-6 text-center">
-                            <div class="text-3xl font-black text-green-600 mb-2">0g</div>
-                            <div class="text-gray-700 font-semibold text-sm">Added sugars</div>
+                        <div class="amazon-card p-4 sm:p-6 text-center">
+                            <div class="text-2xl sm:text-3xl font-black text-green-600 mb-2">0g</div>
+                            <div class="text-gray-700 font-semibold text-xs sm:text-sm">Added sugars</div>
                         </div>
-                        <div class="amazon-card p-6 text-center">
-                            <div class="text-3xl font-black text-blue-600 mb-2">130</div>
-                            <div class="text-gray-700 font-semibold text-sm">Calories per serving</div>
+                        <div class="amazon-card p-4 sm:p-6 text-center">
+                            <div class="text-2xl sm:text-3xl font-black text-blue-600 mb-2">130</div>
+                            <div class="text-gray-700 font-semibold text-xs sm:text-sm">Calories per serving</div>
                         </div>
-                        <div class="amazon-card p-6 text-center">
-                            <div class="text-3xl font-black text-purple-600 mb-2">15%</div>
-                            <div class="text-gray-700 font-semibold text-sm">Daily vitamin C</div>
+                        <div class="amazon-card p-4 sm:p-6 text-center">
+                            <div class="text-2xl sm:text-3xl font-black text-purple-600 mb-2">15%</div>
+                            <div class="text-gray-700 font-semibold text-xs sm:text-sm">Daily vitamin C</div>
                         </div>
                     </div>
                     
-                    <button onclick="buyNow('nutrition')" class="amazon-button w-full py-4 text-xl font-bold">
-                        <i class="fab fa-amazon mr-3"></i>Get Your Healthy Snack on Amazon
+                    <button onclick="buyNow('nutrition')" class="amazon-button w-full py-3 sm:py-4 text-lg sm:text-xl font-bold">
+                        <i class="fab fa-amazon mr-2 sm:mr-3"></i>Get Your Healthy Snack on Amazon
                     </button>
                 </div>
                 
-                <div class="amazon-card p-8 rounded-2xl">
-                    <h3 class="text-2xl font-bold text-gray-900 mb-6 text-center">Why Amazon Customers Choose Us</h3>
+                <div class="amazon-card p-6 sm:p-8 rounded-2xl">
+                    <h3 class="text-xl sm:text-2xl font-bold text-gray-900 mb-4 sm:mb-6 text-center">Why Amazon Customers Choose Us</h3>
                     <div class="space-y-4">
-                        <div class="flex items-start space-x-4 p-4 bg-green-50 rounded-lg">
-                            <i class="fas fa-check-circle text-green-600 text-xl mt-1"></i>
+                        <div class="flex items-start space-x-3 sm:space-x-4 p-3 sm:p-4 bg-green-50 rounded-lg">
+                            <i class="fas fa-check-circle text-green-600 text-lg sm:text-xl mt-1"></i>
                             <div>
-                                <h4 class="font-bold text-gray-900">Heart Healthy</h4>
-                                <p class="text-gray-600 text-sm">Rich in potassium and fiber for cardiovascular health</p>
+                                <h4 class="font-bold text-gray-900 text-sm sm:text-base">Heart Healthy</h4>
+                                <p class="text-gray-600 text-xs sm:text-sm">Rich in potassium and fiber for cardiovascular health</p>
                             </div>
                         </div>
-                        <div class="flex items-start space-x-4 p-4 bg-blue-50 rounded-lg">
-                            <i class="fas fa-check-circle text-blue-600 text-xl mt-1"></i>
+                        <div class="flex items-start space-x-3 sm:space-x-4 p-3 sm:p-4 bg-blue-50 rounded-lg">
+                            <i class="fas fa-check-circle text-blue-600 text-lg sm:text-xl mt-1"></i>
                             <div>
-                                <h4 class="font-bold text-gray-900">Natural Energy</h4>
-                                <p class="text-gray-600 text-sm">Sustained energy without artificial additives</p>
+                                <h4 class="font-bold text-gray-900 text-sm sm:text-base">Natural Energy</h4>
+                                <p class="text-gray-600 text-xs sm:text-sm">Sustained energy without artificial additives</p>
                             </div>
                         </div>
-                        <div class="flex items-start space-x-4 p-4 bg-orange-50 rounded-lg">
-                            <i class="fas fa-check-circle text-orange-600 text-xl mt-1"></i>
+                        <div class="flex items-start space-x-3 sm:space-x-4 p-3 sm:p-4 bg-orange-50 rounded-lg">
+                            <i class="fas fa-check-circle text-orange-600 text-lg sm:text-xl mt-1"></i>
                             <div>
-                                <h4 class="font-bold text-gray-900">Digestive Health</h4>
-                                <p class="text-gray-600 text-sm">High fiber content promotes healthy digestion</p>
+                                <h4 class="font-bold text-gray-900 text-sm sm:text-base">Digestive Health</h4>
+                                <p class="text-gray-600 text-xs sm:text-sm">High fiber content promotes healthy digestion</p>
                             </div>
                         </div>
-                        <div class="flex items-start space-x-4 p-4 bg-purple-50 rounded-lg">
-                            <i class="fas fa-check-circle text-purple-600 text-xl mt-1"></i>
+                        <div class="flex items-start space-x-3 sm:space-x-4 p-3 sm:p-4 bg-purple-50 rounded-lg">
+                            <i class="fas fa-check-circle text-purple-600 text-lg sm:text-xl mt-1"></i>
                             <div>
-                                <h4 class="font-bold text-gray-900">Weight Management</h4>
-                                <p class="text-gray-600 text-sm">Low calorie, satisfying healthy snack option</p>
+                                <h4 class="font-bold text-gray-900 text-sm sm:text-base">Weight Management</h4>
+                                <p class="text-gray-600 text-xs sm:text-sm">Low calorie, satisfying healthy snack option</p>
                             </div>
                         </div>
                     </div>
@@ -704,108 +897,108 @@
     </section>
 
     <!-- Amazon Benefits Section -->
-    <section class="py-20 bg-blue-50">
+    <section class="py-12 sm:py-20 bg-blue-50">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-16">
-                <h2 class="text-4xl lg:text-6xl font-black text-gray-900 mb-6">
+            <div class="text-center mb-10 sm:mb-16">
+                <h2 class="text-3xl sm:text-4xl lg:text-6xl font-black text-gray-900 mb-4 sm:mb-6">
                     Why Buy on <span class="text-orange-500">Amazon?</span>
                 </h2>
-                <p class="text-xl text-gray-600">Experience the convenience and trust of Amazon shopping</p>
+                <p class="text-lg sm:text-xl text-gray-600">Experience the convenience and trust of Amazon shopping</p>
             </div>
             
-            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
-                <div class="amazon-card p-8 text-center card-hover">
-                    <div class="w-16 h-16 amazon-orange-gradient rounded-full flex items-center justify-center mx-auto mb-6">
-                        <i class="fas fa-shipping-fast text-white text-2xl"></i>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
+                <div class="amazon-card p-6 sm:p-8 text-center card-hover">
+                    <div class="w-12 h-12 sm:w-16 sm:h-16 amazon-orange-gradient rounded-full flex items-center justify-center mx-auto mb-4 sm:mb-6">
+                        <i class="fas fa-shipping-fast text-white text-xl sm:text-2xl"></i>
                     </div>
-                    <h3 class="text-xl font-bold text-gray-900 mb-4">FREE Prime Shipping</h3>
-                    <p class="text-gray-600">Get your dried apples delivered FREE with Amazon Prime, often within 1-2 days!</p>
+                    <h3 class="text-lg sm:text-xl font-bold text-gray-900 mb-3 sm:mb-4">FREE Prime Shipping</h3>
+                    <p class="text-gray-600 text-sm sm:text-base">Get your dried apples delivered FREE with Amazon Prime, often within 1-2 days!</p>
                 </div>
                 
-                <div class="amazon-card p-8 text-center card-hover">
-                    <div class="w-16 h-16 amazon-green-gradient rounded-full flex items-center justify-center mx-auto mb-6">
-                        <i class="fas fa-shield-alt text-white text-2xl"></i>
+                <div class="amazon-card p-6 sm:p-8 text-center card-hover">
+                    <div class="w-12 h-12 sm:w-16 sm:h-16 amazon-green-gradient rounded-full flex items-center justify-center mx-auto mb-4 sm:mb-6">
+                        <i class="fas fa-shield-alt text-white text-xl sm:text-2xl"></i>
                     </div>
-                    <h3 class="text-xl font-bold text-gray-900 mb-4">Amazon Guarantee</h3>
-                    <p class="text-gray-600">Protected by Amazon's A-to-Z guarantee and easy return policy for peace of mind.</p>
+                    <h3 class="text-lg sm:text-xl font-bold text-gray-900 mb-3 sm:mb-4">Amazon Guarantee</h3>
+                    <p class="text-gray-600 text-sm sm:text-base">Protected by Amazon's A-to-Z guarantee and easy return policy for peace of mind.</p>
                 </div>
                 
-                <div class="amazon-card p-8 text-center card-hover">
-                    <div class="w-16 h-16 amazon-gradient rounded-full flex items-center justify-center mx-auto mb-6">
-                        <i class="fas fa-star text-white text-2xl"></i>
+                <div class="amazon-card p-6 sm:p-8 text-center card-hover">
+                    <div class="w-12 h-12 sm:w-16 sm:h-16 amazon-gradient rounded-full flex items-center justify-center mx-auto mb-4 sm:mb-6">
+                        <i class="fas fa-star text-white text-xl sm:text-2xl"></i>
                     </div>
-                    <h3 class="text-xl font-bold text-gray-900 mb-4">Verified Reviews</h3>
-                    <p class="text-gray-600">Read thousands of verified Amazon customer reviews before you buy.</p>
+                    <h3 class="text-lg sm:text-xl font-bold text-gray-900 mb-3 sm:mb-4">Verified Reviews</h3>
+                    <p class="text-gray-600 text-sm sm:text-base">Read thousands of verified Amazon customer reviews before you buy.</p>
                 </div>
                 
-                <div class="amazon-card p-8 text-center card-hover">
-                    <div class="w-16 h-16 bg-gradient-to-r from-purple-500 to-pink-500 rounded-full flex items-center justify-center mx-auto mb-6">
-                        <i class="fas fa-credit-card text-white text-2xl"></i>
+                <div class="amazon-card p-6 sm:p-8 text-center card-hover">
+                    <div class="w-12 h-12 sm:w-16 sm:h-16 bg-gradient-to-r from-purple-500 to-pink-500 rounded-full flex items-center justify-center mx-auto mb-4 sm:mb-6">
+                        <i class="fas fa-credit-card text-white text-xl sm:text-2xl"></i>
                     </div>
-                    <h3 class="text-xl font-bold text-gray-900 mb-4">Secure Payment</h3>
-                    <p class="text-gray-600">Safe and secure checkout with your trusted Amazon account and payment methods.</p>
+                    <h3 class="text-lg sm:text-xl font-bold text-gray-900 mb-3 sm:mb-4">Secure Payment</h3>
+                    <p class="text-gray-600 text-sm sm:text-base">Safe and secure checkout with your trusted Amazon account and payment methods.</p>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- Final CTA Section -->
-    <section class="py-20 amazon-gradient text-white relative overflow-hidden">
+    <section class="py-12 sm:py-20 amazon-gradient text-white relative overflow-hidden">
         <div class="absolute inset-0 opacity-10">
-            <div class="absolute top-10 left-10 w-64 h-64 bg-white rounded-full floating-animation"></div>
-            <div class="absolute bottom-10 right-10 w-80 h-80 bg-orange-300 rounded-full floating-animation" style="animation-delay: -2s;"></div>
+            <div class="absolute top-10 left-10 w-32 h-32 sm:w-64 sm:h-64 bg-white rounded-full floating-animation"></div>
+            <div class="absolute bottom-10 right-10 w-40 h-40 sm:w-80 sm:h-80 bg-orange-300 rounded-full floating-animation" style="animation-delay: -2s;"></div>
         </div>
         
         <div class="relative z-10 max-w-5xl mx-auto px-4 text-center">
-            <div class="space-y-8">
-                <h2 class="text-4xl lg:text-6xl font-black leading-tight">
+            <div class="space-y-6 sm:space-y-8">
+                <h2 class="text-3xl sm:text-4xl lg:text-6xl font-black leading-tight">
                     Ready to Order on <span class="text-orange-300">Amazon?</span>
                 </h2>
-                <p class="text-xl text-gray-200 max-w-3xl mx-auto leading-relaxed">
+                <p class="text-lg sm:text-xl text-gray-200 max-w-3xl mx-auto leading-relaxed">
                     Join thousands of satisfied Amazon customers who've made the healthy choice. 
                     Order now with FREE Prime shipping and start enjoying premium dried apples today!
                 </p>
                 
                 <!-- Urgency Elements -->
-                <div class="bg-red-600 text-white p-4 rounded-lg inline-block mb-6">
-                    <div class="flex items-center justify-center space-x-4">
-                        <i class="fas fa-exclamation-triangle text-2xl"></i>
-                        <div>
-                            <div class="font-bold text-lg">LIMITED STOCK ALERT</div>
+                <div class="bg-red-600 text-white p-3 sm:p-4 rounded-lg inline-block mb-4 sm:mb-6">
+                    <div class="flex flex-col sm:flex-row items-center justify-center space-y-1 sm:space-y-0 sm:space-x-4">
+                        <i class="fas fa-exclamation-triangle text-xl sm:text-2xl"></i>
+                        <div class="text-center sm:text-left">
+                            <div class="font-bold text-base sm:text-lg">LIMITED STOCK ALERT</div>
                             <div class="text-sm">Only 17 units left - Order now before they're gone!</div>
                         </div>
                     </div>
                 </div>
                 
-                <div class="space-y-6">
-                    <button onclick="buyNow('final-cta')" class="amazon-button px-16 py-8 text-2xl font-black pulse-buy transform hover:scale-105 transition-all">
-                        <i class="fab fa-amazon mr-4 text-3xl"></i>
+                <div class="space-y-4 sm:space-y-6">
+                    <button onclick="buyNow('final-cta')" class="amazon-button px-8 sm:px-16 py-4 sm:py-8 text-lg sm:text-2xl font-black pulse-buy transform hover:scale-105 transition-all w-full sm:w-auto">
+                        <i class="fab fa-amazon mr-2 sm:mr-4 text-xl sm:text-3xl"></i>
                         ORDER NOW ON AMAZON - $12.99
                     </button>
                     
-                    <div class="flex flex-wrap justify-center items-center space-x-8 text-lg">
-                        <div class="flex items-center mb-4">
-                            <i class="fas fa-shipping-fast text-green-300 mr-3 text-xl"></i>
+                    <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-8 text-sm sm:text-lg">
+                        <div class="flex flex-col sm:flex-row items-center justify-center space-y-1 sm:space-y-0 sm:space-x-3">
+                            <i class="fas fa-shipping-fast text-green-300 text-lg sm:text-xl"></i>
                             <span>FREE Prime Shipping</span>
                         </div>
-                        <div class="flex items-center mb-4">
-                            <i class="fas fa-undo text-blue-300 mr-3 text-xl"></i>
+                        <div class="flex flex-col sm:flex-row items-center justify-center space-y-1 sm:space-y-0 sm:space-x-3">
+                            <i class="fas fa-undo text-blue-300 text-lg sm:text-xl"></i>
                             <span>30-Day Returns</span>
                         </div>
-                        <div class="flex items-center mb-4">
-                            <i class="fas fa-shield-check text-purple-300 mr-3 text-xl"></i>
+                        <div class="flex flex-col sm:flex-row items-center justify-center space-y-1 sm:space-y-0 sm:space-x-3">
+                            <i class="fas fa-shield-check text-purple-300 text-lg sm:text-xl"></i>
                             <span>Amazon Guarantee</span>
                         </div>
-                        <div class="flex items-center mb-4">
-                            <i class="fas fa-star text-yellow-300 mr-3 text-xl"></i>
+                        <div class="flex flex-col sm:flex-row items-center justify-center space-y-1 sm:space-y-0 sm:space-x-3">
+                            <i class="fas fa-star text-yellow-300 text-lg sm:text-xl"></i>
                             <span>4.9/5 Amazon Rating</span>
                         </div>
                     </div>
                 </div>
                 
                 <!-- Final Trust Elements -->
-                <div class="border-t border-gray-600 pt-8 mt-8">
-                    <div class="flex flex-wrap justify-center items-center space-x-8 text-sm text-gray-300">
+                <div class="border-t border-gray-600 pt-6 sm:pt-8 mt-6 sm:mt-8">
+                    <div class="grid grid-cols-2 lg:grid-cols-4 gap-2 sm:gap-8 text-xs sm:text-sm text-gray-300">
                         <span>✓ Amazon's Choice Product</span>
                         <span>✓ 5,000+ Verified Reviews</span>
                         <span>✓ Prime Eligible</span>
@@ -817,20 +1010,24 @@
     </section>
 
     <!-- Footer -->
-    <footer class="bg-gray-900 text-white py-12">
+    <footer class="bg-gray-900 text-white py-8 sm:py-12">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid md:grid-cols-4 gap-8 mb-8">
+            <div class="grid md:grid-cols-4 gap-6 sm:gap-8 mb-6 sm:mb-8">
                 <div class="col-span-2">
-                    <div class="flex items-center space-x-4 mb-6">
-                        <div class="w-12 h-12 rounded-lg overflow-hidden">
-                            <img src="./logo.png" alt="Logo" class="w-full h-full object-cover">
+                    <div class="flex items-center space-x-2 sm:space-x-4 mb-4 sm:mb-6">
+                        <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-lg overflow-hidden">
+                            <div class="w-full h-full bg-gradient-to-r from-orange-400 to-red-500 flex items-center justify-center">
+                                <i class="fas fa-apple-alt text-white text-lg sm:text-xl"></i>
+                            </div>
                         </div>
-                        <span class="text-2xl font-bold">Nut Cravings</span>
-                        <div class="amazon-choice-badge">
-                            <i class="fas fa-award mr-2"></i>Amazon's Choice
+                        <div>
+                            <span class="text-xl sm:text-2xl font-bold">Nut Cravings</span>
+                            <div class="amazon-choice-badge mt-2">
+                                <i class="fas fa-award mr-2"></i>Amazon's Choice
+                            </div>
                         </div>
                     </div>
-                    <p class="text-gray-400 leading-relaxed max-w-md">
+                    <p class="text-gray-400 leading-relaxed max-w-md text-sm sm:text-base">
                         Premium quality dried fruits available on Amazon. 
                         Healthy snacking made simple with fast Prime delivery.
                     </p>
@@ -838,7 +1035,7 @@
                 
                 <div>
                     <h3 class="text-lg font-bold mb-4">Quick Links</h3>
-                    <ul class="space-y-2 text-gray-400">
+                    <ul class="space-y-2 text-gray-400 text-sm sm:text-base">
                         <li><a href="#gallery" class="hover:text-white transition-colors">Product Gallery</a></li>
                         <li><a href="#reviews" class="hover:text-white transition-colors">Amazon Reviews</a></li>
                         <li><a href="#nutrition" class="hover:text-white transition-colors">Nutrition Facts</a></li>
@@ -848,7 +1045,7 @@
                 
                 <div>
                     <h3 class="text-lg font-bold mb-4">Amazon Benefits</h3>
-                    <ul class="space-y-2 text-gray-400 text-sm">
+                    <ul class="space-y-2 text-gray-400 text-xs sm:text-sm">
                         <li>✓ FREE Prime Shipping</li>
                         <li>✓ 30-Day Returns</li>
                         <li>✓ Amazon Guarantee</li>
@@ -857,9 +1054,9 @@
                 </div>
             </div>
             
-            <div class="border-t border-gray-800 pt-8 text-center">
-                <p class="text-gray-400 mb-4">&copy; 2025 Nut Cravings. Available exclusively on Amazon.</p>
-                <div class="flex justify-center space-x-8 text-sm text-gray-500">
+            <div class="border-t border-gray-800 pt-6 sm:pt-8 text-center">
+                <p class="text-gray-400 mb-4 text-sm sm:text-base">&copy; 2025 Nut Cravings. Available exclusively on Amazon.</p>
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-2 sm:gap-8 text-xs sm:text-sm text-gray-500">
                     <span>Amazon's Choice Product</span>
                     <span>4.9★ Rating</span>
                     <span>5,000+ Reviews</span>
@@ -870,6 +1067,30 @@
     </footer>
 
     <script>
+        // Mobile Menu Functions
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            const overlay = document.getElementById('mobileOverlay');
+            
+            menu.classList.toggle('active');
+            overlay.classList.toggle('active');
+            
+            if (menu.classList.contains('active')) {
+                document.body.style.overflow = 'hidden';
+            } else {
+                document.body.style.overflow = '';
+            }
+        }
+        
+        function closeMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            const overlay = document.getElementById('mobileOverlay');
+            
+            menu.classList.remove('active');
+            overlay.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
         // Enhanced Amazon redirect with better tracking
         function buyNow(source = 'general') {
             // Track the conversion attempt
@@ -896,13 +1117,17 @@
             console.log(`Amazon conversion tracked from: ${source}`);
             
             // Track to localStorage for analytics
-            const conversions = JSON.parse(localStorage.getItem('conversions') || '[]');
-            conversions.push({
-                source: source,
-                timestamp: new Date().toISOString(),
-                page: 'dried-apples-landing'
-            });
-            localStorage.setItem('conversions', JSON.stringify(conversions));
+            try {
+                const conversions = JSON.parse(localStorage.getItem('conversions') || '[]');
+                conversions.push({
+                    source: source,
+                    timestamp: new Date().toISOString(),
+                    page: 'dried-apples-landing'
+                });
+                localStorage.setItem('conversions', JSON.stringify(conversions));
+            } catch (e) {
+                console.log('LocalStorage not available');
+            }
             
             // Fire analytics events (replace with your analytics code)
             // gtag('event', 'click_amazon_cta', { 'source': source });
@@ -946,6 +1171,9 @@
                         behavior: 'smooth'
                     });
                 }
+                
+                // Close mobile menu if open
+                closeMobileMenu();
             });
         });
         
@@ -986,6 +1214,9 @@
         window.addEventListener('scroll', function() {
             const scrollPercent = (window.scrollY / (document.body.scrollHeight - window.innerHeight)) * 100;
             maxScroll = Math.max(maxScroll, scrollPercent);
+            
+            // Close mobile menu on scroll
+            closeMobileMenu();
         });
         
         // Track when user leaves
@@ -1024,6 +1255,18 @@
             });
         }
         
+        // Handle window resize
+        let resizeTimeout;
+        window.addEventListener('resize', function() {
+            clearTimeout(resizeTimeout);
+            resizeTimeout = setTimeout(function() {
+                // Close mobile menu on resize to desktop
+                if (window.innerWidth >= 768) {
+                    closeMobileMenu();
+                }
+            }, 100);
+        });
+        
         // Performance monitoring
         window.addEventListener('load', function() {
             const loadTime = performance.now();
@@ -1040,6 +1283,37 @@
             console.error('Page error:', e.error);
             // Track errors to analytics
         });
+        
+        // Close mobile menu when clicking outside
+        document.addEventListener('click', function(e) {
+            const menu = document.getElementById('mobileMenu');
+            const menuBtn = document.querySelector('.mobile-menu-btn');
+            
+            if (menu.classList.contains('active') && 
+                !menu.contains(e.target) && 
+                !menuBtn.contains(e.target)) {
+                closeMobileMenu();
+            }
+        });
+        
+        // Handle escape key for mobile menu
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeMobileMenu();
+            }
+        });
+        
+        // Prevent body scroll when mobile menu is open
+        document.addEventListener('touchmove', function(e) {
+            const menu = document.getElementById('mobileMenu');
+            const overlay = document.getElementById('mobileOverlay');
+            
+            if (menu.classList.contains('active') || overlay.classList.contains('active')) {
+                if (!menu.contains(e.target)) {
+                    e.preventDefault();
+                }
+            }
+        }, { passive: false });
     </script>
 </body>
 </html>
